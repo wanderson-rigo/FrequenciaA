@@ -2,13 +2,15 @@ import subprocess
 import sys
 import time
 
-# Lista dos seus scripts na ordem exata de execução
-scripts = [
-            "1-ExtraiDiariosDoSIGAA_CCO.py",
-            "2-MoverHistoricos.py",
-            "3-ExtrairFaltasDosPDFs.py", 
-            "4-Delete_upload_to_supabase.py"
-            ]
+# Lista dos seus scripts na ordem exata de execução.
+um = "1-ApagarHistoricosAntigos.py"
+dois = "2-ExtraiDiariosDoSIGAA_CCO.py"
+tres = "3-MoverHistoricos.py"
+quatro = "4-ExtrairFaltasDosPDFs.py"
+cinco = "5-Delete_upload_to_supabase.py"
+
+# só executar alguns desejáveis
+scripts = [ quatro, cinco ]
 
 for script in scripts:
     print(f"\n--- Iniciando: {script} ---")

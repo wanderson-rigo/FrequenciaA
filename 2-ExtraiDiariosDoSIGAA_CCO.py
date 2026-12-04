@@ -58,19 +58,37 @@ def extrair_notas_sigaa():
 
     # Navegue até a página desejada
     browser.find_element(By.XPATH, "//a[@class='withoutFormat' and contains(text(),'Vice-Chefia/Vice-Diretoria')]").click()
-    WebDriverWait(browser, 10).until(EC.presence_of_element_located((By.XPATH, "//li[@class='portal_graduacao on']")))
-    browser.find_element(By.XPATH, "//a[@href='/sigaa/verPortalCoordenadorGraduacao.do']").click()
+    WebDriverWait(browser, 10).until(EC.presence_of_element_located((By.XPATH, "//li[@class='graduacao on']")))
+    browser.find_element(By.XPATH, "//a[@href='/sigaa/verMenuGraduacao.do']").click()
+
+    print("cliclou em menu graduação")
 
      # Ciente
     browser.find_element(By.CSS_SELECTOR, "button.btn.btn-primary").click()
 
-    browser.find_element(By.XPATH, "//span[text() = 'Turmas']").click()
+    print("cliclou em ciente")
+
+    browser.find_element(By.XPATH, "//span[text() = 'Consultas']").click()
+
+    print("cliclou em Consultas")
 
     # Aguardar até que o elemento esteja presente e visível
-    WebDriverWait(browser, 10).until(EC.presence_of_element_located((By.XPATH, "//*[(text() = 'Consultar Turmas')]")))
-    browser.find_element(By.XPATH, "//*[(text() = 'Consultar Turmas')]").click()
+    WebDriverWait(browser, 10).until(EC.presence_of_element_located((By.XPATH, "//*[(text() = 'Turmas')]")))
+    browser.find_element(By.XPATH, "//*[(text() = 'Turmas')]").click()
+
+    print("cliclou em Turmas")
+
+    # Localiza o checkbox pelo ID
+    checkbox = WebDriverWait(browser, 10).until(EC.element_to_be_clickable((By.ID, "form:checkUnidade")))
+
+    # Clica no checkbox para alternar o estado
+    checkbox.click()
+
+    print("cliclou na checkbox unidade")
 
     browser.find_element(By.ID, "form:buttonBuscar").click()
+
+    print("cliclou em buscar")
 
     #esperar a tabela carregar
     WebDriverWait(browser, 10).until(EC.presence_of_element_located((By.ID, "lista-turmas")))
@@ -79,15 +97,8 @@ def extrair_notas_sigaa():
                     "CCC0737 - LINGUAGENS FORMAIS E AUTÔMATOS - 01", 
                     "CCC0703 - FUNDAMENTOS MATEMÁTICOS DA COMPUTAÇÃO - 01"]
 
-    jaFoi =[ "CCC07117 - DESENVOLVIMENTO DE JOGOS E MODELAGEM 3D",
-              "CCC0723 - DESENVOLVIMENTO WEB I",
-              "CCC07116 - DEVOPS",
-              "CCC0746 - EMPREENDEDORISMO",
-              "CCC0735 - ENGENHARIA DE SOFTWARE II",
-              "CCC0710 - ESTRUTURA DE DADOS I",
-              "CCC0711 - ÉTICA E LEGISLAÇÃO"]
-
-    i = 63 # vai de 3 em 3
+     # vai de 3 em 3, começando em 4
+    i = 61
 
     while True:
 
